@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مسابقة المحسنات البديعية</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap');
+        
+        body {
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        .arabic-text {
+            font-family: 'Amiri', serif;
+            line-height: 1.8;
+        }
+        
+        .fire-glow {
+            box-shadow: 0 0 20px rgba(239, 68, 68, 0.5);
+            animation: fireFlicker 2s infinite alternate;
+        }
+        
+        .water-glow {
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+            animation: waterFlow 3s infinite ease-in-out;
+        }
+        
+        .light-glow {
+            box-shadow: 0 0 20px rgba(251, 191, 36, 0.5);
+            animation: lightPulse 2s infinite;
+        }
+        
+        @keyframes fireFlicker {
+            0% { box-shadow: 0 0 20px rgba(239, 68, 68, 0.5); }
+            100% { box-shadow: 0 0 30px rgba(239, 68, 68, 0.8); }
+        }
+        
+        @keyframes waterFlow {
+            0%, 100% { box-shadow: 0 0 20px rgba(59, 130, 246, 0.5); }
+            50% { box-shadow: 0 0 35px rgba(59, 130, 246, 0.7); }
+        }
+        
+        @keyframes lightPulse {
+            0%, 100% { box-shadow: 0 0 20px rgba(251, 191, 36, 0.5); }
+            50% { box-shadow: 0 0 40px rgba(251, 191, 36, 0.9); }
+        }
+        
+        .correct-answer {
+            animation: correctBounce 0.8s ease-out;
+        }
+        
+        .wrong-answer {
+            animation: wrongShake 0.8s ease-out;
+        }
+        
+        @keyframes correctBounce {
+            0% { transform: scale(1) rotate(0deg); }
+            25% { transform: scale(1.2) rotate(5deg); }
+            50% { transform: scale(1.1) rotate(-3deg); }
+            75% { transform: scale(1.15) rotate(2deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+        
+        @keyframes wrongShake {
+            0%, 100% { transform: translateX(0) scale(1); }
+            10% { transform: translateX(-15px) scale(0.95); }
+            20% { transform: translateX(15px) scale(1.05); }
+            30% { transform: translateX(-12px) scale(0.98); }
+            40% { transform: translateX(12px) scale(1.02); }
+            50% { transform: translateX(-8px) scale(0.99); }
+            60% { transform: translateX(8px) scale(1.01); }
+            70% { transform: translateX(-5px) scale(1); }
+            80% { transform: translateX(5px) scale(1); }
+            90% { transform: translateX(-2px) scale(1); }
+        }
+        
+        .winner-celebration {
+            animation: celebrate 2s infinite;
+        }
+        
+        @keyframes celebrate {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            25% { transform: scale(1.1) rotate(5deg); }
+            75% { transform: scale(1.1) rotate(-5deg); }
+        }
+        
+        .particle {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: particle-float 3s ease-out forwards;
+        }
+        
+        @keyframes particle-float {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(1) rotate(0deg);
+            }
+            50% {
+                opacity: 0.8;
+                transform: translateY(-50px) scale(1.2) rotate(180deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-120px) scale(0) rotate(360deg);
+            }
+        }
+        
+        .explosion-particle {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: explosion 1.5s ease-out forwards;
+        }
+        
+        @keyframes explosion {
+            0% {
+                opacity: 1;
+                transform: scale(0) rotate(0deg);
+            }
+            20% {
+                opacity: 1;
+                transform: scale(1.5) rotate(72deg);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(0.5) rotate(360deg);
+                filter: blur(2px);
+            }
+        }
+        
+        .screen-flash {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 40;
+            animation: flash 0.3s ease-out;
+        }
+        
+        @keyframes flash {
+            0% { opacity: 0; }
+            50% { opacity: 0.3; }
+            100% { opacity: 0; }
+        }
+        
+        .team-pulse {
+            animation: teamPulse 1s ease-out;
+        }
+        
+        @keyframes teamPulse {
+            0% { 
+                transform: scale(1);
+                box-shadow: 0 0 20px rgba(255,255,255,0.3);
+            }
+            50% { 
+                transform: scale(1.1);
+                box-shadow: 0 0 40px rgba(255,255,255,0.6);
+            }
+            100% { 
+                transform: scale(1);
+                box-shadow: 0 0 20px rgba(255,255,255,0.3);
+            }
+        }
+        
+        .rainbow-text {
+            background: linear-gradient(45deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #9400d3);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: rainbow 2s ease-in-out infinite;
+        }
+        
+        @keyframes rainbow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .poetry-verse {
+            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+            border-right: 4px solid #fbbf24;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .poetry-verse:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        
+        .fireworks {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            animation: fireworks 2s ease-out forwards;
+        }
+        
+        @keyframes fireworks {
+            0% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(3);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(0);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-indigo-900 via-purple-900 to-pink-900 min-h-screen text-white">
+    <div class="container mx-auto px-4 py-8">
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <h1 class="text-5xl font-bold mb-4 bg-gradient-to-r from-yellow-400 via-red-500 to-blue-500 bg-clip-text text-transparent">
+                📚 مسابقة المحسنات البديعية 📚
+            </h1>
+            <p class="text-xl text-gray-300">معركة أدبية بين فرق النار والماء والضوء</p>
+        </div>
+
+        <!-- Teams Display -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <!-- Red Team -->
+            <div id="redTeam" class="bg-red-600 rounded-xl p-6 text-center fire-glow transition-all duration-300">
+                <div class="text-6xl mb-4">🔥</div>
+                <h3 class="text-2xl font-bold mb-2">فريق النار</h3>
+                <p class="text-red-200 mb-4">أساتذة البلاغة</p>
+                <div class="text-3xl font-bold" id="redScore">0</div>
+                <div class="text-sm text-red-200">نقطة</div>
+            </div>
+
+            <!-- Blue Team -->
+            <div id="blueTeam" class="bg-blue-600 rounded-xl p-6 text-center water-glow transition-all duration-300">
+                <div class="text-6xl mb-4">💧</div>
+                <h3 class="text-2xl font-bold mb-2">فريق الماء</h3>
+                <p class="text-blue-200 mb-4">علماء الأدب</p>
+                <div class="text-3xl font-bold" id="blueScore">0</div>
+                <div class="text-sm text-blue-200">نقطة</div>
+            </div>
+
+            <!-- Yellow Team -->
+            <div id="yellowTeam" class="bg-yellow-500 rounded-xl p-6 text-center light-glow transition-all duration-300 text-black">
+                <div class="text-6xl mb-4">⚡</div>
+                <h3 class="text-2xl font-bold mb-2">فريق الضوء</h3>
+                <p class="text-yellow-800 mb-4">خبراء البديع</p>
+                <div class="text-3xl font-bold" id="yellowScore">0</div>
+                <div class="text-sm text-yellow-800">نقطة</div>
+            </div>
+        </div>
+
+        <!-- Current Turn Indicator -->
+        <div class="text-center mb-6">
+            <div class="inline-block bg-white bg-opacity-20 rounded-full px-6 py-3">
+                <span class="text-lg">دور الفريق: </span>
+                <span id="currentTurn" class="font-bold text-xl">النار 🔥</span>
+            </div>
+        </div>
+
+        <!-- Question Counter -->
+        <div class="text-center mb-6">
+            <div class="inline-block bg-gray-800 rounded-full px-4 py-2">
+                <span>السؤال </span>
+                <span id="questionNumber">1</span>
+                <span> من 30</span>
+            </div>
+        </div>
+
+        <!-- Question Area -->
+        <div id="questionArea" class="bg-white bg-opacity-10 backdrop-blur-lg rounded-2xl p-8 mb-6">
+            <h2 id="questionText" class="text-2xl font-bold mb-6 text-center">ما نوع المحسن البديعي في البيت التالي؟</h2>
+            
+            <div id="poetryExample" class="poetry-verse arabic-text text-xl text-center mb-6">
+                صحب الناس قبلنا ذا الزمانا    وعناهم من شأنه ما عنانا
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <button class="answer-btn bg-white bg-opacity-20 hover:bg-opacity-30 rounded-xl p-4 text-lg font-semibold transition-all duration-300 transform hover:scale-105" data-answer="0">
+                    التصريع
+                </button>
+                <button class="answer-btn bg-white bg-opacity-20 hover:bg-opacity-30 rounded-xl p-4 text-lg font-semibold transition-all duration-300 transform hover:scale-105" data-answer="1">
+                    الجناس
+                </button>
+                <button class="answer-btn bg-white bg-opacity-20 hover:bg-opacity-30 rounded-xl p-4 text-lg font-semibold transition-all duration-300 transform hover:scale-105" data-answer="2">
+                    السجع
+                </button>
+                <button class="answer-btn bg-white bg-opacity-20 hover:bg-opacity-30 rounded-xl p-4 text-lg font-semibold transition-all duration-300 transform hover:scale-105" data-answer="3">
+                    الطباق
+                </button>
+            </div>
+        </div>
+
+        <!-- Game Over Screen -->
+        <div id="gameOverScreen" class="hidden fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-50">
+            <div class="bg-gradient-to-br from-purple-600 to-blue-600 rounded-3xl p-12 text-center max-w-md mx-4">
+                <div class="text-8xl mb-6">🏆</div>
+                <h2 class="text-4xl font-bold mb-4 rainbow-text">انتهت المسابقة!</h2>
+                <div id="winnerAnnouncement" class="text-2xl mb-6"></div>
+                <div id="finalScores" class="mb-6"></div>
+                <button onclick="restartGame()" class="bg-yellow-500 hover:bg-yellow-600 text-black font-bold py-3 px-8 rounded-full transition-all duration-300 transform hover:scale-105">
+                    لعب مرة أخرى
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // أسئلة فريق النار 🔥 - التصريع والجناس
+        const redTeamQuestions = [
+            {
+                question: "ما نوع المحسن البديعي في البيت التالي؟",
+                example: "صحب الناس قبلنا ذا الزمانا    وعناهم من شأنه ما عنانا",
+                answers: ["التصريع", "الجناس", "السجع", "الطباق"],
+                correct: 0,
+                explanation: "التصريع: تماثل الحرف الأخير في الشطرين (عنانا - زمانا)"
+            },
+            {
+                question: "ما نوع الجناس في المثال التالي؟",
+                example: "طَرقتُ البابَ حتى كَلَّ مَتني    فَلَما كَلَّ مَتني كلَّمتني",
+                answers: ["جناس تام", "جناس ناقص", "طباق", "مقابلة"],
+                correct: 0,
+                explanation: "جناس تام بين (كَلَّ) و (كلَّ) - تشابه في الحروف والعدد والترتيب"
+            },
+            {
+                question: "ما نوع الجناس بين كلمتي (فِلم) و (عِلم)؟",
+                example: "اختلاف في نوع الحروف",
+                answers: ["جناس تام", "جناس ناقص", "طباق", "تصريع"],
+                correct: 1,
+                explanation: "جناس ناقص: اختلاف في نوع الحروف (ف/ع)"
+            },
+            {
+                question: "ما نوع الجناس بين (هوى) و (هوان)؟",
+                example: "اختلاف في عدد الحروف",
+                answers: ["جناس تام", "جناس ناقص", "طباق", "سجع"],
+                correct: 1,
+                explanation: "جناس ناقص: اختلاف في عدد الحروف (هوى 3 حروف، هوان 4 حروف)"
+            },
+            {
+                question: "ما نوع الجناس بين (فَرَح) و (رَفَح)؟",
+                example: "اختلاف في ترتيب الحروف",
+                answers: ["جناس تام", "جناس ناقص", "طباق", "مقابلة"],
+                correct: 1,
+                explanation: "جناس ناقص: اختلاف في ترتيب الحروف (ف-ر-ح / ر-ف-ح)"
+            },
+            {
+                question: "ما نوع الجناس بين (بَرّ) و (بِرّ)؟",
+                example: "اختلاف في الحركات",
+                answers: ["جناس تام", "جناس ناقص", "طباق", "تصريع"],
+                correct: 1,
+                explanation: "جناس ناقص: اختلاف في الحركات (فتحة/كسرة)"
+            },
+            {
+                question: "ما الفرق بين (المغرب) الدولة و (المغرب) الصلاة؟",
+                example: "تشابه في اللفظ واختلاف في المعنى",
+                answers: ["طباق", "جناس تام", "جناس ناقص", "سجع"],
+                correct: 1,
+                explanation: "جناس تام: تشابه في نوع الحروف وعددها وترتيبها وشكلها مع اختلاف المعنى"
+            },
+            {
+                question: "ما الفرق بين (ساعة) الوقت و (ساعة) القيامة؟",
+                example: "نفس اللفظ معنيان مختلفان",
+                answers: ["طباق", "جناس تام", "مقابلة", "تصريع"],
+                correct: 1,
+                explanation: "جناس تام: نفس اللفظ لكن معنيان مختلفان (فترة زمنية / يوم القيامة)"
+            },
+            {
+                question: "أين يكون التصريع في القصيدة؟",
+                example: "موضع التصريع في الشعر",
+                answers: ["في كل الأبيات", "في البيت الأول فقط", "في البيت الأخير", "في الأبيات الزوجية"],
+                correct: 1,
+                explanation: "التصريع يكون في البيت الأول من القصيدة فقط"
+            },
+            {
+                question: "ما المحسن البديعي في البيت التالي؟",
+                example: "يا من يعز علينا أن نفارقهم    وجداننا كل شيء بعدكم عدم",
+                answers: ["التصريع", "الجناس", "الطباق", "المقابلة"],
+                correct: 0,
+                explanation: "التصريع: تماثل الحرف الأخير في الشطرين (نفارقهم - عدم)"
+            }
+        ];
+
+        // أسئلة فريق الماء 💧 - السجع والطباق
+        const blueTeamQuestions = [
+            {
+                question: "ما المحسن البديعي في المثال التالي؟",
+                example: "الحق أبلج والباطل لجلج",
+                answers: ["السجع", "الجناس", "الطباق", "التصريع"],
+                correct: 0,
+                explanation: "السجع: تماثل الحرف الأخير في مواطن الوقف (أبلج - لجلج)"
+            },
+            {
+                question: "ما نوع الطباق في الآية الكريمة؟",
+                example: "وتحسبهم أيقاظاً وهم رقود",
+                answers: ["طباق إيجاب", "طباق سلب", "مقابلة", "جناس"],
+                correct: 0,
+                explanation: "طباق إيجاب: الجمع بين (أيقاظاً) و (رقود) وهما متضادان"
+            },
+            {
+                question: "ما المحسن في المثال التالي؟",
+                example: "الصبر مفتاح الفرج",
+                answers: ["طباق", "سجع", "جناس", "تصريع"],
+                correct: 1,
+                explanation: "السجع: تماثل الحرف الأخير (الفرج)"
+            },
+            {
+                question: "ما نوع الطباق في: (يخفي ولا يظهر)؟",
+                example: "الجمع بين الفعل ونفيه",
+                answers: ["طباق إيجاب", "طباق سلب", "جناس", "مقابلة"],
+                correct: 1,
+                explanation: "طباق سلب: الجمع بين الفعل ونفيه (يخفي/لا يظهر)"
+            },
+            {
+                question: "ما المحسن في: (الدنيا دار ممر لا دار مقر)؟",
+                example: "حكمة مأثورة",
+                answers: ["السجع", "الطباق", "الجناس", "المقابلة"],
+                correct: 0,
+                explanation: "السجع: تماثل الحرف الأخير (ممر - مقر)"
+            },
+            {
+                question: "ما نوع المحسن في: (كبير وصغير)؟",
+                example: "صفتان متضادتان",
+                answers: ["طباق إيجاب", "طباق سلب", "جناس", "سجع"],
+                correct: 0,
+                explanation: "طباق إيجاب: الجمع بين صفتين متضادتين مباشرة"
+            },
+            {
+                question: "ما المحسن في: (رب ضارة نافعة)؟",
+                example: "مثل شعبي",
+                answers: ["طباق إيجاب", "طباق سلب", "جناس", "سجع"],
+                correct: 0,
+                explanation: "طباق إيجاب: الجمع بين (ضارة) و (نافعة)"
+            },
+            {
+                question: "ما نوع الطباق في: (لا يضر ولا ينفع)؟",
+                example: "نفي الفعلين المتضادين",
+                answers: ["طباق إيجاب", "طباق سلب", "جناس", "مقابلة"],
+                correct: 1,
+                explanation: "طباق سلب: نفي الفعلين المتضادين (لا يضر/لا ينفع)"
+            },
+            {
+                question: "ما المحسن في: (وما يستوي البحران هذا عذب فرات وهذا ملح أجاج)؟",
+                example: "من القرآن الكريم",
+                answers: ["طباق إيجاب", "طباق سلب", "مقابلة", "سجع"],
+                correct: 0,
+                explanation: "طباق إيجاب: الجمع بين (عذب) و (ملح)"
+            },
+            {
+                question: "ما المحسن في: (من طلب العلا سهر الليالي)؟",
+                example: "بيت شعري مشهور",
+                answers: ["سجع", "طباق", "جناس", "تصريع"],
+                correct: 0,
+                explanation: "السجع: تماثل الحرف الأخير (العلا - الليالي)"
+            }
+        ];
+
+        // أسئلة فريق الضوء ⚡ - المقابلة وحسن التقسيم
+        const yellowTeamQuestions = [
+            {
+                question: "ما المحسن البديعي في المثال التالي؟",
+                example: "إن كنت ريحاً فقد لاقيت إعصاراً",
+                answers: ["طباق", "جناس", "مقابلة", "حسن التقسيم"],
+                correct: 2,
+                explanation: "المقابلة: الجمع بين (ريحاً/إعصاراً) في ترتيب متقابل"
+            },
+            {
+                question: "ما نوع المحسن في البيت التالي؟",
+                example: "فأما اليتيم فلا تقهر وأما السائل فلا تنهر",
+                answers: ["حسن التقسيم", "المقابلة", "الطباق", "السجع"],
+                correct: 0,
+                explanation: "حسن التقسيم: تساوي الجملتين في البناء والوزن"
+            },
+            {
+                question: "ما المحسن في: (شمس النهار وقمر الليل)؟",
+                example: "وصف طبيعي",
+                answers: ["طباق", "مقابلة", "جناس", "تصريع"],
+                correct: 1,
+                explanation: "المقابلة: (شمس/قمر - النهار/الليل)"
+            },
+            {
+                question: "أي من المحسنات التالية يختص بالمعنى؟",
+                example: "تصنيف المحسنات البديعية",
+                answers: ["الجناس", "السجع", "المقابلة", "التصريع"],
+                correct: 2,
+                explanation: "المقابلة محسن معنوي يختص بالمعنى، بينما الباقي محسنات لفظية"
+            },
+            {
+                question: "ما المحسن في: (من صبر ظفر ومن عجل زلل)؟",
+                example: "حكمة عربية",
+                answers: ["طباق", "مقابلة", "جناس", "سجع"],
+                correct: 1,
+                explanation: "المقابلة: (صبر/عجل - ظفر/زلل)"
+            },
+            {
+                question: "ما نوع المحسن في: (الصيف حر والشتاء برد)؟",
+                example: "وصف الفصول",
+                answers: ["طباق", "مقابلة", "جناس", "تصريع"],
+                correct: 1,
+                explanation: "المقابلة: (الصيف/الشتاء - حر/برد)"
+            },
+            {
+                question: "ما المحسن في البيت التالي؟",
+                example: "إذا كان الغراب دليل قوم    يمر بهم على جيف الكلاب",
+                answers: ["حسن التقسيم", "المقابلة", "الطباق", "الجناس"],
+                correct: 0,
+                explanation: "حسن التقسيم: تساوي الشطرين في البناء والوزن"
+            },
+            {
+                question: "أي من المحسنات التالية يحتاج أكثر من كلمتين؟",
+                example: "خصائص المحسنات",
+                answers: ["الطباق", "الجناس", "المقابلة", "السجع"],
+                correct: 2,
+                explanation: "المقابلة تحتاج أكثر من كلمتين في ترتيب متقابل"
+            },
+            {
+                question: "ما المحسن في: (الحكيم يتكلم قليلاً ويسمع كثيراً)؟",
+                example: "وصف الحكيم",
+                answers: ["طباق", "مقابلة", "جناس", "حسن التقسيم"],
+                correct: 1,
+                explanation: "المقابلة: (يتكلم/يسمع - قليلاً/كثيراً)"
+            },
+            {
+                question: "ما الفرق الأساسي بين الطباق والمقابلة؟",
+                example: "الفروق بين المحسنات",
+                answers: ["الطباق كلمتان والمقابلة أكثر", "المقابلة كلمتان والطباق أكثر", "لا فرق بينهما", "الطباق أصعب"],
+                correct: 0,
+                explanation: "الطباق بين كلمتين متضادتين، والمقابلة بين أكثر من كلمتين في ترتيب متقابل"
+            }
+        ];
+
+        let currentQuestion = 0;
+        let currentTeam = 0; // 0: red, 1: blue, 2: yellow
+        let scores = [0, 0, 0];
+        let gameEnded = false;
+
+        const teams = ['red', 'blue', 'yellow'];
+        const teamNames = ['النار 🔥', 'الماء 💧', 'الضوء ⚡'];
+        const teamColors = ['text-red-400', 'text-blue-400', 'text-yellow-400'];
+        
+        // مجموعات الأسئلة لكل فريق
+        const teamQuestions = [redTeamQuestions, blueTeamQuestions, yellowTeamQuestions];
+
+        function updateCurrentTurn() {
+            const turnElement = document.getElementById('currentTurn');
+            turnElement.textContent = teamNames[currentTeam];
+            turnElement.className = `font-bold text-xl ${teamColors[currentTeam]}`;
+        }
+
+        function updateScores() {
+            document.getElementById('redScore').textContent = scores[0];
+            document.getElementById('blueScore').textContent = scores[1];
+            document.getElementById('yellowScore').textContent = scores[2];
+        }
+
+        function updateQuestion() {
+            // كل فريق يجيب على 10 أسئلة (30 سؤال إجمالي)
+            if (currentQuestion >= 30) {
+                endGame();
+                return;
+            }
+
+            // تحديد الفريق الحالي والسؤال المناسب له
+            const teamIndex = currentTeam;
+            const questionIndex = Math.floor(currentQuestion / 3); // كل 3 أسئلة لفريق واحد
+            
+            const q = teamQuestions[teamIndex][questionIndex];
+            document.getElementById('questionText').textContent = q.question;
+            document.getElementById('questionNumber').textContent = currentQuestion + 1;
+            document.getElementById('poetryExample').textContent = q.example;
+
+            const answerButtons = document.querySelectorAll('.answer-btn');
+            answerButtons.forEach((btn, index) => {
+                btn.textContent = q.answers[index];
+                btn.dataset.answer = index;
+                btn.disabled = false;
+                btn.className = 'answer-btn bg-white bg-opacity-20 hover:bg-opacity-30 rounded-xl p-4 text-lg font-semibold transition-all duration-300 transform hover:scale-105';
+            });
+        }
+
+        function createParticles(element, color) {
+            for (let i = 0; i < 25; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.backgroundColor = color;
+                particle.style.left = Math.random() * element.offsetWidth + 'px';
+                particle.style.top = Math.random() * element.offsetHeight + 'px';
+                particle.style.boxShadow = `0 0 10px ${color}`;
+                element.appendChild(particle);
+
+                setTimeout(() => {
+                    particle.remove();
+                }, 3000);
+            }
+        }
+
+        function createExplosion(element) {
+            const colors = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#96ceb4', '#ffeaa7', '#dda0dd', '#98d8c8'];
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'explosion-particle';
+                particle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.left = (element.offsetWidth / 2) + 'px';
+                particle.style.top = (element.offsetHeight / 2) + 'px';
+                
+                // Random direction for explosion
+                const angle = (Math.PI * 2 * i) / 30;
+                const distance = 50 + Math.random() * 100;
+                const dx = Math.cos(angle) * distance;
+                const dy = Math.sin(angle) * distance;
+                
+                particle.style.transform = `translate(${dx}px, ${dy}px)`;
+                element.appendChild(particle);
+
+                setTimeout(() => {
+                    particle.remove();
+                }, 1500);
+            }
+        }
+
+        function createScreenFlash(color) {
+            const flash = document.createElement('div');
+            flash.className = 'screen-flash';
+            flash.style.backgroundColor = color;
+            document.body.appendChild(flash);
+            
+            setTimeout(() => {
+                flash.remove();
+            }, 300);
+        }
+
+        function shakeScreen() {
+            document.body.style.animation = 'wrongShake 0.5s ease-out';
+            setTimeout(() => {
+                document.body.style.animation = '';
+            }, 500);
+        }
+
+        function createFireworks() {
+            const colors = ['#ff0000', '#00ff00', '#0000ff', '#ffff00', '#ff00ff', '#00ffff'];
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const firework = document.createElement('div');
+                    firework.className = 'fireworks';
+                    firework.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    firework.style.left = Math.random() * window.innerWidth + 'px';
+                    firework.style.top = Math.random() * window.innerHeight + 'px';
+                    firework.style.position = 'fixed';
+                    firework.style.zIndex = '45';
+                    document.body.appendChild(firework);
+                    
+                    setTimeout(() => {
+                        firework.remove();
+                    }, 2000);
+                }, i * 100);
+            }
+        }
+
+        function showExplanation(explanation) {
+            const explanationDiv = document.createElement('div');
+            explanationDiv.className = 'mt-4 p-4 bg-green-600 bg-opacity-20 rounded-lg border border-green-400 transform transition-all duration-500';
+            explanationDiv.innerHTML = `<strong>التفسير:</strong> ${explanation}`;
+            explanationDiv.style.transform = 'scale(0)';
+            document.getElementById('questionArea').appendChild(explanationDiv);
+            
+            setTimeout(() => {
+                explanationDiv.style.transform = 'scale(1)';
+            }, 100);
+            
+            setTimeout(() => {
+                explanationDiv.style.transform = 'scale(0)';
+                setTimeout(() => {
+                    explanationDiv.remove();
+                }, 300);
+            }, 3000);
+        }
+
+        function handleAnswer(selectedAnswer) {
+            const teamIndex = currentTeam;
+            const questionIndex = Math.floor(currentQuestion / 3);
+            const q = teamQuestions[teamIndex][questionIndex];
+            const correct = q.correct;
+            const answerButtons = document.querySelectorAll('.answer-btn');
+            
+            answerButtons.forEach(btn => btn.disabled = true);
+
+            if (selectedAnswer == correct) {
+                // Correct answer - MEGA CELEBRATION! 🎉
+                answerButtons[selectedAnswer].className += ' bg-green-500 correct-answer';
+                scores[currentTeam] += 10;
+                
+                // Show explanation
+                showExplanation(q.explanation);
+                
+                // Create multiple celebration effects
+                const teamElement = document.getElementById(teams[currentTeam] + 'Team');
+                createParticles(teamElement, ['#ef4444', '#3b82f6', '#eab308'][currentTeam]);
+                createExplosion(teamElement);
+                
+                // Screen flash effect
+                createScreenFlash(['rgba(239, 68, 68, 0.2)', 'rgba(59, 130, 246, 0.2)', 'rgba(234, 179, 8, 0.2)'][currentTeam]);
+                
+                // Team pulse effect
+                teamElement.classList.add('team-pulse');
+                setTimeout(() => {
+                    teamElement.classList.remove('team-pulse');
+                }, 1000);
+                
+                // Enhanced team glow effect
+                teamElement.style.transform = 'scale(1.1)';
+                teamElement.style.filter = 'brightness(1.3)';
+                setTimeout(() => {
+                    teamElement.style.transform = 'scale(1)';
+                    teamElement.style.filter = 'brightness(1)';
+                }, 800);
+                
+            } else {
+                // Wrong answer - DRAMATIC EFFECTS! 💥
+                answerButtons[selectedAnswer].className += ' bg-red-500 wrong-answer';
+                answerButtons[correct].className += ' bg-green-500';
+                showExplanation(q.explanation);
+                
+                // Screen shake and flash
+                shakeScreen();
+                createScreenFlash('rgba(255, 0, 0, 0.2)');
+                
+                // Wrong answer particles
+                const questionArea = document.getElementById('questionArea');
+                for (let i = 0; i < 10; i++) {
+                    const particle = document.createElement('div');
+                    particle.className = 'particle';
+                    particle.style.backgroundColor = '#ff4444';
+                    particle.style.left = Math.random() * questionArea.offsetWidth + 'px';
+                    particle.style.top = Math.random() * questionArea.offsetHeight + 'px';
+                    questionArea.appendChild(particle);
+                    
+                    setTimeout(() => {
+                        particle.remove();
+                    }, 2000);
+                }
+            }
+
+            updateScores();
+
+            setTimeout(() => {
+                currentTeam = (currentTeam + 1) % 3;
+                currentQuestion++;
+                updateCurrentTurn();
+                updateQuestion();
+            }, 4000);
+        }
+
+        function endGame() {
+            gameEnded = true;
+            const maxScore = Math.max(...scores);
+            const winners = [];
+            
+            scores.forEach((score, index) => {
+                if (score === maxScore) {
+                    winners.push(index);
+                }
+            });
+
+            // ULTIMATE CELEBRATION! 🎆
+            createFireworks();
+            createScreenFlash('rgba(255, 215, 0, 0.3)');
+
+            let winnerText;
+            if (winners.length === 1) {
+                winnerText = `🎉 الفائز: فريق ${teamNames[winners[0]]} 🎉`;
+                const winnerElement = document.getElementById(teams[winners[0]] + 'Team');
+                winnerElement.classList.add('winner-celebration');
+                createExplosion(winnerElement);
+                createParticles(winnerElement, ['#ef4444', '#3b82f6', '#eab308'][winners[0]]);
+            } else {
+                const winnerNames = winners.map(i => teamNames[i]).join(' و ');
+                winnerText = `🤝 تعادل بين: فريق ${winnerNames} 🤝`;
+                winners.forEach(winner => {
+                    const winnerElement = document.getElementById(teams[winner] + 'Team');
+                    winnerElement.classList.add('winner-celebration');
+                    createExplosion(winnerElement);
+                    createParticles(winnerElement, ['#ef4444', '#3b82f6', '#eab308'][winner]);
+                });
+            }
+
+            document.getElementById('winnerAnnouncement').textContent = winnerText;
+            
+            const finalScoresText = `
+                النتائج النهائية:<br>
+                🔥 فريق النار: ${scores[0]} نقطة<br>
+                💧 فريق الماء: ${scores[1]} نقطة<br>
+                ⚡ فريق الضوء: ${scores[2]} نقطة
+            `;
+            document.getElementById('finalScores').innerHTML = finalScoresText;
+            
+            document.getElementById('gameOverScreen').classList.remove('hidden');
+        }
+
+        function restartGame() {
+            currentQuestion = 0;
+            currentTeam = 0;
+            scores = [0, 0, 0];
+            gameEnded = false;
+            
+            document.getElementById('gameOverScreen').classList.add('hidden');
+            
+            // Remove winner celebration classes
+            teams.forEach(team => {
+                document.getElementById(team + 'Team').classList.remove('winner-celebration');
+            });
+            
+            updateCurrentTurn();
+            updateScores();
+            updateQuestion();
+        }
+
+        // Event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCurrentTurn();
+            updateQuestion();
+            
+            document.querySelectorAll('.answer-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    if (!gameEnded && !this.disabled) {
+                        handleAnswer(parseInt(this.dataset.answer));
+                    }
+                });
+            });
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97553121f7c2a0ec',t:'MTc1NjIzMDg0MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
